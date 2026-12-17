@@ -1,0 +1,26 @@
+apiVersion: eksctl.io/v1alpha5
+kind: ClusterConfig
+
+metadata:
+  name: enterprise-eks-blueprint
+  region: ap-southeast-1
+  version: "1.30"
+
+iam:
+  withOIDC: true
+
+vpc:
+  clusterEndpoints:
+    privateAccess: true
+    publicAccess: false
+
+managedNodeGroups:
+  - name: core-workloads
+    instanceType: m6i.large
+    minSize: 2
+    maxSize: 6
+    privateNetworking: true
+    iam:
+      withAddonPolicies:
+        awsLoadBalancerController: true
+        cloudWatch: true

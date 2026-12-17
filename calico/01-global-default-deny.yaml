@@ -1,0 +1,17 @@
+apiVersion: projectcalico.org/v3
+kind: GlobalNetworkPolicy
+metadata:
+  name: default-deny-app-namespaces
+spec:
+  selector: projectcalico.org/namespace in {"app-api", "app-data", "app-ai"}
+  types:
+    - Ingress
+    - Egress
+  egress:
+    # Allow DNS resolution to kube-dns only
+    - action: Allow
+      protocol: UDP
+      destination:
+        namespaceSelector: projectcalico.org/name == "kube-system"
+        ports:
+          - 53

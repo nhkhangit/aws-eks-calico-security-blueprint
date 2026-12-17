@@ -1,0 +1,31 @@
+name: EKS Zero-Trust Policy CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  verify-policies:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Ruff linter
+        run: pip install ruff
+
+      - name: Run Ruff lint
+        run: ruff check scripts tests
+
+      - name: Verify Zero-Trust EKS, Calico, Pod Security & Grafana policies
+        run: |
+          python scripts/verify_zero_trust.py
+          python -m unittest discover -s tests -v
