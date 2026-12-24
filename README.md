@@ -16,6 +16,8 @@ flowchart TB
     API -. "Scrape Metrics" .-> Prom["Prometheus Alerts + Grafana Golden Signals"]
 ```
 
+[Edit this network diagram in Geometal](https://tools.geometal.store/mermaid-sandbox#mau=eks-calico) and add a backup job that reads PostgreSQL. Which connection does it need if Kafka must stay out of reach?
+
 ## Policy-as-Code Verification
 
 ```bash
